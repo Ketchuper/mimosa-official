@@ -4,15 +4,8 @@ import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { useState } from "react";
 import { getSectionTitles } from "@/lib/i18n";
-
-const INQUIRY_OPTIONS = [
-  { value: "", label: "お問い合わせ種別を選択" },
-  { value: "performance", label: "出演・パフォーマンス依頼" },
-  { value: "sponsor", label: "スポンサー・協賛について" },
-  { value: "media", label: "取材・メディア掲載" },
-  { value: "apparel", label: "店舗・アパレルについて" },
-  { value: "other", label: "その他" },
-] as const;
+import { copyFor } from "@/lib/site-copy";
+import type { Locale } from "@/lib/stores";
 
 const OFFICIAL_EMAIL = "contact@m-i-m-o-s-a.com";
 const OFFICIAL_INSTAGRAM_URL = "https://www.instagram.com/mimosa.mybrain/";
@@ -36,7 +29,8 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-export function ContactSection() {
+export function ContactSection({ locale = "ja" }: { locale?: Locale }) {
+  const copy = copyFor(locale);
   const [category, setCategory] = useState("");
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
@@ -44,8 +38,8 @@ export function ContactSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const mailto = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(
-      `[MIMO$A] ${INQUIRY_OPTIONS.find((o) => o.value === category)?.label ?? "お問い合わせ"}`
-    )}&body=${encodeURIComponent(`お名前: ${name}\n\n${message}`)}`;
+      `[MIMO$A] ${copy.inquiryOptions.find((o) => o.value === category)?.label ?? copy.inquiryFallback}`
+    )}&body=${encodeURIComponent(`${copy.namePrefix}: ${name}\n\n${message}`)}`;
     window.location.href = mailto;
   };
 
@@ -60,7 +54,7 @@ export function ContactSection() {
           className="mb-16"
         >
           <h2 className="font-[var(--font-display)] text-5xl md:text-7xl text-foreground">
-            {getSectionTitles().contact}
+            {getSectionTitles(locale).contact}
           </h2>
         </motion.div>
 
@@ -74,12 +68,12 @@ export function ContactSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="text-muted-foreground leading-relaxed max-w-md">
-              出演・協賛・取材・店舗など、各種お問い合わせはメールまたは公式Instagram（DM）まで。
+              {copy.contactLead}
             </p>
 
             <div className="flex flex-col gap-4">
               <p className="text-xs font-medium uppercase tracking-widest text-primary/80">
-                公式メール
+                {copy.officialEmail}
               </p>
               <a
                 href={`mailto:${OFFICIAL_EMAIL}`}
@@ -94,7 +88,7 @@ export function ContactSection() {
 
             <div className="pt-4">
               <p className="text-xs font-medium uppercase tracking-widest text-primary/80 mb-4">
-                公式Instagram（DMでご連絡）
+                {copy.officialInstagram}
               </p>
               <motion.a
                 href={OFFICIAL_INSTAGRAM_URL}
@@ -116,7 +110,7 @@ export function ContactSection() {
                     @mimosa.mybrain
                   </span>
                   <span className="text-sm text-muted-foreground">
-                    DMはこちらから
+                    {copy.dmHere}
                   </span>
                 </div>
               </motion.a>
@@ -134,7 +128,7 @@ export function ContactSection() {
           >
             <div>
               <label htmlFor="category" className="block text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">
-                お問い合わせ種別
+                {copy.inquiryType}
               </label>
               <select
                 id="category"
@@ -143,7 +137,7 @@ export function ContactSection() {
                 required
                 className="w-full h-12 px-4 rounded-md border border-border bg-input text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
               >
-                {INQUIRY_OPTIONS.map((opt) => (
+                {copy.inquiryOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>
@@ -153,14 +147,14 @@ export function ContactSection() {
 
             <div>
               <label htmlFor="name" className="block text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">
-                お名前
+                {copy.nameLabel}
               </label>
               <input
                 id="name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="お名前を入力"
+                placeholder={copy.namePlaceholder}
                 required
                 className="w-full h-12 px-4 rounded-md border border-border bg-input text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors"
               />
@@ -168,13 +162,13 @@ export function ContactSection() {
 
             <div>
               <label htmlFor="message" className="block text-xs font-medium uppercase tracking-widest text-muted-foreground mb-2">
-                メッセージ
+                {copy.messageLabel}
               </label>
               <textarea
                 id="message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="お問い合わせ内容をご記入ください"
+                placeholder={copy.messagePlaceholder}
                 required
                 rows={5}
                 className="w-full px-4 py-3 rounded-md border border-border bg-input text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-colors resize-y min-h-[120px]"
@@ -190,7 +184,7 @@ export function ContactSection() {
               whileTap={{ scale: 0.98 }}
               data-hover
             >
-              メールで送信
+              {copy.sendEmail}
             </motion.button>
           </motion.form>
         </div>

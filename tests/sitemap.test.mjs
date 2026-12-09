@@ -11,7 +11,11 @@ test('the sitemap includes news and both locales for public stores only', () => 
   })
   const urls = entries.map(({ url }) => url)
 
+  assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/en'))
   assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/news'))
+  assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/en/news'))
+  assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/faq'))
+  assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/en/faq'))
   assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/shops/bar-replica'))
   assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/shops/mimosa-koza'))
   assert.ok(urls.includes('https://www.m-i-m-o-s-a.com/en/shops/mimosa-koza'))
@@ -35,7 +39,11 @@ test('every sitemap URL has its content update date', () => {
     Object.fromEntries(entries.map(({ url, lastModified }) => [url, lastModified])),
     {
       [siteUrl]: '2026-12-09',
-      [`${siteUrl}/news`]: '2026-10-06',
+      [`${siteUrl}/en`]: '2026-12-09',
+      [`${siteUrl}/news`]: '2026-12-09',
+      [`${siteUrl}/en/news`]: '2026-12-09',
+      [`${siteUrl}/faq`]: '2026-12-09',
+      [`${siteUrl}/en/faq`]: '2026-12-09',
       [`${siteUrl}/shops/bar-replica`]: '2026-10-15',
       [`${siteUrl}/en/shops/bar-replica`]: '2026-10-15',
       [`${siteUrl}/shops/mimosa-koza`]: '2026-12-09',
