@@ -8,14 +8,18 @@ type SitePageMetadataOptions = {
   description: string
   path: string
   locale: 'ja_JP' | 'en_US'
+  languages?: { ja: string; en: string }
 }
 
-export function sitePageMetadata({ title, description, path, locale }: SitePageMetadataOptions): Metadata {
+export function sitePageMetadata({ title, description, path, locale, languages }: SitePageMetadataOptions): Metadata {
   const image = '/images/mimosa-logo.png'
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      languages: languages ? { ja: languages.ja, en: languages.en, 'x-default': languages.ja } : undefined,
+    },
     openGraph: {
       type: 'website',
       title,

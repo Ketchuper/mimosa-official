@@ -1,34 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { copyFor } from "@/lib/site-copy";
+import type { Locale } from "@/lib/stores";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-const companyFacts: Array<{
-  label: string;
-  value: string;
-  href?: string;
-}> = [
-  {
-    label: "代表取締役社長",
-    value: "中原 大輔（Daisuke Nakahara）",
-  },
-  {
-    label: "資本金",
-    value: "1,000,000円",
-  },
-  {
-    label: "所在地",
-    value: "〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702",
-  },
-  {
-    label: "メール",
-    value: "contact@m-i-m-o-s-a.com",
-    href: "mailto:contact@m-i-m-o-s-a.com",
-  },
-];
-
-export function CompanySection() {
+export function CompanySection({ locale = "ja" }: { locale?: Locale }) {
+  const copy = copyFor(locale);
   return (
     <section
       id="company"
@@ -58,7 +37,7 @@ export function CompanySection() {
               MIMO<span className="text-primary neon-glow">$</span>A
             </h3>
             <p className="text-muted-foreground leading-relaxed max-w-md">
-              沖縄を拠点に、飲食・アパレル・エンターテインメントの店舗を運営しています。古着と音楽、食と夜の場づくりを通じて、街に残る場所をつくり続けています。
+              {copy.companyBody}
             </p>
           </motion.div>
 
@@ -69,7 +48,7 @@ export function CompanySection() {
             transition={{ duration: 0.7, delay: 0.08, ease }}
             className="border-t border-primary/[0.12]"
           >
-            {companyFacts.map((fact) => (
+            {copy.companyFacts.map((fact) => (
               <div
                 key={fact.label}
                 className="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[9rem_1fr] gap-3 sm:gap-4 border-b border-primary/[0.12] py-4"
@@ -78,7 +57,7 @@ export function CompanySection() {
                   {fact.label}
                 </dt>
                 <dd className="text-sm md:text-base text-foreground/90 leading-relaxed break-words">
-                  {fact.href ? (
+                  {"href" in fact && fact.href ? (
                     <a
                       href={fact.href}
                       className="hover:text-primary transition-colors"

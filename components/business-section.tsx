@@ -5,10 +5,13 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { getSectionTitles } from "@/lib/i18n";
+import { copyFor } from "@/lib/site-copy";
+import type { Locale } from "@/lib/stores";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function BusinessSection() {
+export function BusinessSection({ locale = "ja" }: { locale?: Locale }) {
+  const copy = copyFor(locale);
   const heroRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -29,9 +32,9 @@ export function BusinessSection() {
           transition={{ duration: 0.8, ease }}
         >
           <h2 className="font-[var(--font-display)] text-5xl md:text-7xl text-foreground">
-            {getSectionTitles().business.prefix}
+            {getSectionTitles(locale).business.prefix}
             <span className="text-primary neon-glow">
-              {getSectionTitles().business.highlight}
+              {getSectionTitles(locale).business.highlight}
             </span>
           </h2>
         </motion.div>
@@ -52,7 +55,7 @@ export function BusinessSection() {
             <span className="text-primary neon-glow">MIMO$A APPAREL</span>
           </h3>
           <p className="text-muted-foreground max-w-lg leading-relaxed">
-            古着 × 音楽を軸に、コザの路地から発信するストリートカルチャー。厳選されたヴィンテージと独自のオリジナルピースが混在する、MIMO$Aクルーの美学そのもの。
+            {copy.apparelBody}
           </p>
         </motion.div>
       </div>
@@ -152,7 +155,7 @@ export function BusinessSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm uppercase tracking-widest text-primary hover:text-primary/70 transition-colors"
           >
-            取扱店 @mimosa.koza
+            {copy.stockist}
             <span aria-hidden="true">↗</span>
           </Link>
         </motion.div>

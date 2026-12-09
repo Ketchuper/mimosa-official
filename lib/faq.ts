@@ -1,0 +1,83 @@
+import type { Locale } from './stores'
+
+export type FaqItem = { question: string; answer: string }
+
+export const faqItems: Record<Locale, FaqItem[]> = {
+  ja: [
+    {
+      question: '公式サイトの Our shop に載っている店舗はどれですか？',
+      answer: 'Bar REPLICA（沖縄県名護市、ミュージックバー）、MIMO$A KOZA（沖縄県沖縄市、古着・カルチャー）、MIMO$A GATE2（沖縄県沖縄市、開業準備中）、El, france（沖縄県名護市、鉄板焼きステーキ）です。',
+    },
+    {
+      question: 'MIMO$A KOZA の営業時間は？',
+      answer: '営業時間は金土日 13:00–24:00 です。',
+    },
+    {
+      question: 'MIMO$A KOZA の所在地は？',
+      answer: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702 です。Instagram は https://www.instagram.com/mimosa.koza/ です。',
+    },
+    {
+      question: 'MIMO$A GATE2 は営業していますか？',
+      answer: '開業準備中です。開業日と営業時間は確定後に案内します。掲載住所は〒904-0004 沖縄県沖縄市中央1丁目27-11-3F です。',
+    },
+    {
+      question: 'Bar REPLICA の所在地と営業時間は？',
+      answer: '〒905-0013 沖縄県名護市城1-1-17 です。営業時間は 19:00–0:00 です。Instagram は https://www.instagram.com/replica.nago/ です。',
+    },
+    {
+      question: 'El, france の所在地と営業時間は？',
+      answer: '〒905-0016 沖縄県名護市大東1丁目7-14 です。営業時間は 11:30–22:00（ラストオーダー 21:30）です。',
+    },
+    {
+      question: '会社の連絡先は？',
+      answer: 'メールは contact@m-i-m-o-s-a.com、公式 Instagram は https://www.instagram.com/mimosa.mybrain/ です。所在地は〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702、代表取締役社長は中原 大輔（Daisuke Nakahara）、資本金は 1,000,000円 です。',
+    },
+  ],
+  en: [
+    {
+      question: 'Which shops are listed in Our shop?',
+      answer: 'Bar REPLICA (Nago, Okinawa, music bar), MIMO$A KOZA (Okinawa City, vintage clothing and culture), MIMO$A GATE2 (Okinawa City, preparing to open), and El, france (Nago, Okinawa, teppanyaki steak).',
+    },
+    {
+      question: 'What are MIMO$A KOZA’s hours?',
+      answer: 'Hours are Friday, Saturday, Sunday 13:00–24:00.',
+    },
+    {
+      question: 'Where is MIMO$A KOZA?',
+      answer: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702. Instagram: https://www.instagram.com/mimosa.koza/',
+    },
+    {
+      question: 'Is MIMO$A GATE2 open?',
+      answer: 'It is preparing to open. The opening date and hours will be announced when confirmed. The published address is 〒904-0004 沖縄県沖縄市中央1丁目27-11-3F.',
+    },
+    {
+      question: 'Where is Bar REPLICA, and what hours are published?',
+      answer: '〒905-0013 沖縄県名護市城1-1-17. Hours 19:00–0:00. Instagram: https://www.instagram.com/replica.nago/',
+    },
+    {
+      question: 'Where is El, france, and what hours are published?',
+      answer: '〒905-0016 沖縄県名護市大東1丁目7-14. Hours 11:30–22:00 (last order 21:30).',
+    },
+    {
+      question: 'How do I contact the company?',
+      answer: 'Email contact@m-i-m-o-s-a.com. Official Instagram: https://www.instagram.com/mimosa.mybrain/. Address: 〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702. Representative Director: 中原 大輔（Daisuke Nakahara）. Capital: 1,000,000 yen.',
+    },
+  ],
+}
+
+export function faqJsonLd(siteUrl: string, locale: Locale) {
+  const path = locale === 'en' ? '/en/faq' : '/faq'
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${siteUrl}${path}#faq`,
+    url: `${siteUrl}${path}`,
+    inLanguage: locale,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    mainEntity: faqItems[locale].map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}

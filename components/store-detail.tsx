@@ -19,7 +19,7 @@ export function StoreDetail({ store, locale }: { store: Store; locale: Locale })
       )}
       <header className="border-b border-white/10 px-5 py-5 md:px-10">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Link className="font-[var(--font-display)] text-2xl tracking-wider" href="/#spots">MIMO$A</Link>
+          <Link className="font-[var(--font-display)] text-2xl tracking-wider" href={en ? "/en#spots" : "/#spots"}>MIMO$A</Link>
           <nav aria-label={en ? 'Language' : '言語'} className="flex items-center gap-4 text-sm">
             <Link className={en ? 'text-white/60 hover:text-white' : 'text-primary'} href={storePath(store.slug, 'ja')} hrefLang="ja">JP</Link>
             <Link className={en ? 'text-primary' : 'text-white/60 hover:text-white'} href={storePath(store.slug, 'en')} hrefLang="en">EN</Link>
@@ -28,7 +28,7 @@ export function StoreDetail({ store, locale }: { store: Store; locale: Locale })
       </header>
 
       <article className="mx-auto max-w-6xl px-5 pb-20 pt-10 md:px-10 md:pt-16">
-        <Link className="text-sm text-primary hover:underline" href="/#spots">← {en ? 'All shops' : '店舗一覧へ'}</Link>
+        <Link className="text-sm text-primary hover:underline" href={en ? "/en#spots" : "/#spots"}>← {en ? 'All shops' : '店舗一覧へ'}</Link>
         <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(280px,0.9fr)] md:gap-16">
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-primary">{store.area[locale]}</p>

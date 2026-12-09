@@ -1,7 +1,11 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { motion } from "framer-motion"
+import { LanguageSwitch } from "@/components/language-switch"
+import { copyFor } from "@/lib/site-copy"
+import type { Locale } from "@/lib/stores"
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -22,7 +26,8 @@ function InstagramIcon({ className }: { className?: string }) {
   )
 }
 
-export function Footer() {
+export function Footer({ locale = "ja" }: { locale?: Locale }) {
+  const copy = copyFor(locale)
   return (
     <footer className="py-16 px-4 md:px-8 bg-background border-t border-border">
       <div className="max-w-6xl mx-auto">
@@ -48,6 +53,9 @@ export function Footer() {
             </p>
           </motion.div>
 
+          <div className="flex flex-col items-center gap-4 md:items-end">
+            <LanguageSwitch locale={locale} jaHref="/" enHref="/en" />
+            <Link className="text-sm text-primary hover:underline" href={locale === "en" ? "/en/faq" : "/faq"}>{copy.faqLink}</Link>
           <motion.div
             className="flex items-center gap-4"
             initial={{ opacity: 0, y: 20 }}
@@ -76,6 +84,7 @@ export function Footer() {
               <InstagramIcon className="w-5 h-5" />
             </motion.a>
           </motion.div>
+          </div>
         </div>
 
         <motion.div

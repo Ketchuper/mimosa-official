@@ -4,7 +4,9 @@ import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { getSectionTitles } from "@/lib/i18n"
-import { HOMEPAGE_NEWS_LIMIT, homepageNews, type NewsItem } from "@/lib/news"
+import { HOMEPAGE_NEWS_LIMIT, homepageNews, newsData, type NewsItem } from "@/lib/news"
+import { copyFor } from "@/lib/site-copy"
+import type { Locale } from "@/lib/stores"
 
 /* Typing animation for terminal text */
 function TerminalTyping({ text, delay = 0 }: { text: string; delay?: number }) {
@@ -40,7 +42,8 @@ function TerminalTyping({ text, delay = 0 }: { text: string; delay?: number }) {
   )
 }
 
-export function LatestNews({ items = homepageNews, showArchiveLink = true }: { items?: NewsItem[]; showArchiveLink?: boolean }) {
+export function LatestNews({ items = homepageNews, showArchiveLink = true, locale = "ja" }: { items?: NewsItem[]; showArchiveLink?: boolean; locale?: Locale }) {
+  const copy = copyFor(locale)
   const sectionRef = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(false)
   const [currentItems, setCurrentItems] = useState(items)
@@ -53,7 +56,11 @@ export function LatestNews({ items = homepageNews, showArchiveLink = true }: { i
         if (!response.ok) return
         const payload: { news?: NewsItem[] } = await response.json()
         if (active && Array.isArray(payload.news)) {
-          setCurrentItems(showArchiveLink ? payload.news.slice(0, HOMEPAGE_NEWS_LIMIT) : payload.news)
+          const withEnglish = payload.news.map((item) => ({
+            ...item,
+            titleEn: item.titleEn ?? newsData.find((known) => known.title === item.title)?.titleEn,
+          }))
+          setCurrentItems(showArchiveLink ? withEnglish.slice(0, HOMEPAGE_NEWS_LIMIT) : withEnglish)
         }
       } catch {
         // Keep the bundled news visible if the management sheet is temporarily unavailable.
@@ -102,8 +109,8 @@ export function LatestNews({ items = homepageNews, showArchiveLink = true }: { i
           </div>
 
           <h2 className="font-[var(--font-display)] text-5xl md:text-7xl text-foreground">
-            {getSectionTitles().news.prefix}
-            <span className="text-primary neon-glow">{getSectionTitles().news.highlight}</span>
+            {getSectionTitles(locale).news.prefix}
+            <span className="text-primary neon-glow">{getSectionTitles(locale).news.highlight}</span>
           </h2>
         </motion.div>
 
@@ -154,7 +161,7 @@ export function LatestNews({ items = homepageNews, showArchiveLink = true }: { i
                   <span className="text-foreground/80 text-sm group-hover:text-primary transition-colors duration-500 flex-1">
                     {inView ? (
                       <TerminalTyping
-                        text={item.title}
+                        text={locale === "en" && item.titleEn ? item.titleEn : item.title}
                         delay={600 + index * 300}
                       />
                     ) : null}
@@ -176,12 +183,12 @@ export function LatestNews({ items = homepageNews, showArchiveLink = true }: { i
         {showArchiveLink && (
           <div className="mt-10">
             <Link
-              href="/news"
+              href={copy.newsHref}
               data-hover
               className="group inline-flex min-h-11 items-center gap-2 py-3 font-sans text-base font-medium leading-6 text-foreground/75 transition-colors duration-300 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span aria-hidden="true" className="text-primary/60 transition-colors group-hover:text-primary">{'>'}</span>
-              <span>ニュースをすべて見る</span>
+              <span>{copy.allNews}</span>
               <span aria-hidden="true" className="text-primary/60 transition-transform group-hover:translate-x-1 group-hover:text-primary">{'->'}</span>
             </Link>
           </div>

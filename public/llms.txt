@@ -13,8 +13,16 @@
 
 ## Main pages
 - [Home](https://www.m-i-m-o-s-a.com/): Overview of MIMO$A and its business.
+- [Home (English)](https://www.m-i-m-o-s-a.com/en): English overview of the same public shops, news, and company details.
 - [News](https://www.m-i-m-o-s-a.com/news): Latest news, releases, and event information.
+- [News (English)](https://www.m-i-m-o-s-a.com/en/news): The same news archive in English page chrome. Release titles stay as published.
+- [FAQ](https://www.m-i-m-o-s-a.com/faq): Answers drawn from the published shop list, hours, addresses, and company contact.
+- [FAQ (English)](https://www.m-i-m-o-s-a.com/en/faq): English answers to the same published facts.
 - [Bar REPLICA](https://www.m-i-m-o-s-a.com/shops/bar-replica): Music bar in Gusuku, Nago, Okinawa; darts and karaoke.
 - [Bar REPLICA (English)](https://www.m-i-m-o-s-a.com/en/shops/bar-replica): English shop information.
+- [MIMO$A KOZA](https://www.m-i-m-o-s-a.com/shops/mimosa-koza): Vintage clothing and music shop in Okinawa City. Open Friday, Saturday and Sunday, 13:00–24:00（金土日 13:00–24:00）.
+- [MIMO$A KOZA (English)](https://www.m-i-m-o-s-a.com/en/shops/mimosa-koza): English shop information.
+- [MIMO$A GATE2](https://www.m-i-m-o-s-a.com/shops/mimosa-gate2): Bar preparing to open in Chuo, Okinawa City. Opening date and hours are not confirmed.
+- [MIMO$A GATE2 (English)](https://www.m-i-m-o-s-a.com/en/shops/mimosa-gate2): English shop information.
 - [El, france](https://www.m-i-m-o-s-a.com/shops/el-france): Teppanyaki steak restaurant in Daito, Nago, Okinawa.
 - [El, france (English)](https://www.m-i-m-o-s-a.com/en/shops/el-france): English shop information.

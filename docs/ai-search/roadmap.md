@@ -1,7 +1,7 @@
 # MIMO$A AI検索最適化 工程表
 
-更新日: 2026-10-10
-現在の公開対象: Bar REPLICA、El, france。ほかの店舗はユーザーの再掲載指示まで対象外。
+更新日: 2026-12-09
+現在の公開対象: Bar REPLICA、El, france、MIMO$A KOZA、MIMO$A GATE2。Bar CHURA kin、豚豚豚、Heaven's Wagyu Sandwich GATE2は非公開。
 
 | # | 工程 | 状態 | 完了条件・残作業 |
 |---:|---|---|---|
@@ -84,3 +84,18 @@
 - 確認: `node --test tests/*.test.mjs` 19/19成功、`npx next build --webpack`成功、`git diff --check`成功。
 - 変更ファイル: `lib/store-seo.ts`、`app/(ja)/page.tsx`、`app/(ja)/news/page.tsx`、`tests/store-seo.test.mjs`。
 - 変更は既存PR #1（https://github.com/Ketchuper/mimosa-official/pull/1）へ反映済み。現在のheadは`92ccce34b5668ad62df7702e9dc80ce443a28dea`、PRはOPEN・未マージ。本番サイトは未変更。Vercelの2チェックは確認時点でpendingのため、プレビュー生成後に表示を確認してから工程8・9を完了扱いにする。
+
+## 2026-12-09｜公開4店舗と KOZA の営業時間
+
+- 公開対象は Bar REPLICA、MIMO$A KOZA、MIMO$A GATE2、El, france。KOZA と GATE2 は非表示に戻していない。Bar CHURA kin、豚豚豚、Heaven's Wagyu Sandwich GATE2 は非公開のまま。
+- KOZA の営業時間はユーザー申告の金土日 13:00–24:00 を日英の詳細ページと `llms.txt` に掲載した。定休日の文は足していない。電話は未登録。店舗の構造化データは従来どおり営業時間を出さないため、KOZA にも `openingHours` は追加していない。
+- GATE2 は開業準備中のまま。営業時間、電話、営業中の LocalBusiness データは出していない。
+- トップの JSON-LD に、画面の Our shop と同じ4店の名前、日本語URL、既存の説明を ItemList で追加した。営業中の3店は各店舗ページの `#business` を指し、GATE2 は WebPage とした。
+- Search Console、Bing Webmaster Tools、Googleビジネスプロフィールには接続していない。`baseline.csv` の KOZA と GATE2 は空欄の未取得行。本番反映と公開判断はまだ行っていない。
+
+## 2026-12-09｜英語ページと FAQ
+
+- `/en` と `/en/news` を、既存の日本語ホームとニュースから追加した。Our shop は公開4店のまま。JP / EN の切り替えをホーム、ニュース、FAQ、店舗詳細で結んだ。
+- サイトマップの各 URL に、そのページ固有のタイトルと説明を割り当てた。日本語ホームの説明は、ページ本文と同じ会社紹介文にした。
+- FAQ は掲載済みの店名、エリア、住所、公開済みの営業時間、GATE2 の開業準備中、会社の連絡先だけを書いた。メニュー、価格、電話、定休日は書いていない。
+- Search Console、Bing、Googleビジネスプロフィールには接続していない。本番には出していない。

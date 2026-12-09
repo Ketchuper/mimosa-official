@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 
-export function BookUsCta() {
+export function BookUsCta({ locale = "ja" }: { locale?: "ja" | "en" }) {
   return (
     <section className="relative py-24 md:py-32 px-4 md:px-8 bg-background overflow-hidden">
       {/* Subtle background glow */}
@@ -45,7 +45,9 @@ export function BookUsCta() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          枠に囚われないエンターテインメントを共に創り上げる、パートナー・協賛企業を募集しています。
+          {locale === "en"
+            ? "We are looking for partners and sponsors to create entertainment together, without being boxed into one format."
+            : "枠に囚われないエンターテインメントを共に創り上げる、パートナー・協賛企業を募集しています。"}
         </motion.p>
 
         {/* CTA Button */}

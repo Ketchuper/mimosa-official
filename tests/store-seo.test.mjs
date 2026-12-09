@@ -53,7 +53,11 @@ test('preopening stores do not claim an open street business', () => {
   const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
   const koza = stores.find((store) => store.slug === 'mimosa-koza')
   assert.equal(localBusinessJsonLd(gate2, 'ja'), undefined)
-  assert.equal(localBusinessJsonLd(koza, 'ja').address.postalCode, '904-0032')
+  const kozaData = localBusinessJsonLd(koza, 'ja')
+  assert.equal(kozaData.address.postalCode, '904-0032')
+  assert.equal(kozaData.openingHours, undefined)
+  assert.equal(kozaData.openingHoursSpecification, undefined)
+  assert.equal(kozaData.telephone, undefined)
 })
 
 test('El, france has no closure claim in its public copy or SEO metadata', () => {

@@ -2,15 +2,21 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { stores, publicStores, getStore, storePath } from '../lib/stores.ts'
 
-test('the public inventory shows only Bar REPLICA and El, france', () => {
+test('the public inventory shows Bar REPLICA, MIMO$A KOZA, MIMO$A GATE2, and El, france', () => {
   assert.deepEqual(publicStores.map((store) => store.slug), [
     'bar-replica',
+    'mimosa-koza',
+    'mimosa-gate2',
     'el-france',
   ])
-  for (const slug of ['bar-chura-kin', 'tontonton', 'mimosa-koza', 'mimosa-gate2', 'heavens-wagyu-sandwich-gate2']) {
+  for (const slug of ['bar-chura-kin', 'tontonton', 'heavens-wagyu-sandwich-gate2']) {
     assert.equal(stores.find((store) => store.slug === slug)?.isPublic, false)
     assert.equal(getStore(slug), undefined)
   }
+  assert.equal(getStore('mimosa-koza')?.name, 'MIMO$A KOZA')
+  assert.equal(getStore('mimosa-koza')?.status, 'open')
+  assert.equal(getStore('mimosa-gate2')?.name, 'MIMO$A GATE2')
+  assert.equal(getStore('mimosa-gate2')?.status, 'preopening')
   assert.equal(stores.find((store) => store.slug === 'tontonton')?.isPublic, false)
   assert.equal(getStore('bar-replica')?.name, 'Bar REPLICA')
   assert.equal(getStore('el-france')?.status, 'open')
@@ -30,6 +36,20 @@ test('the public inventory shows only Bar REPLICA and El, france', () => {
     en: 'Hours 19:00–0:00',
   })
   assert.ok(elFrance?.mapUrl)
+})
+
+test('MIMO$A KOZA shows the stated open days and hours, without a phone or a closed-day line', () => {
+  const koza = stores.find((store) => store.slug === 'mimosa-koza')
+  assert.deepEqual(koza?.hours, {
+    ja: '営業時間 金土日 13:00–24:00',
+    en: 'Hours Friday, Saturday, Sunday 13:00–24:00',
+  })
+  assert.equal(koza?.phone, undefined)
+  assert.doesNotMatch(`${koza?.hours?.ja} ${koza?.hours?.en}`, /定休|closed|Closed/)
+  const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
+  assert.equal(gate2?.status, 'preopening')
+  assert.equal(gate2?.hours, undefined)
+  assert.equal(gate2?.phone, undefined)
 })
 
 test('public store area labels use only formal prefecture and city names', () => {
