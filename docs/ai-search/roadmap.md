@@ -1,7 +1,7 @@
 # MIMO$A AI検索最適化 工程表
 
 更新日: 2026-10-10
-現在の公開対象: Bar REPLICA、El, france。ほかの店舗はユーザーの再掲載指示まで対象外。
+現在の公開対象: Bar REPLICA、El, france、MIMO$A KOZA、MIMO$A GATE2。Bar CHURA kin、豚豚豚、Heaven's Wagyu Sandwich GATE2は非公開。
 
 | # | 工程 | 状態 | 完了条件・残作業 |
 |---:|---|---|---|

@@ -1,7 +1,7 @@
 # 店舗情報確認台帳
 
-更新日: 2026-10-10
-対象: 現在公式サイトで公開している2店舗。ほかの店舗は非表示のため、この台帳の公開対象外。
+更新日: 2026-12-09
+対象: 公式サイトの公開対象は Bar REPLICA、El, france、MIMO$A KOZA、MIMO$A GATE2。下の照合表は 2026-10-10 時点で監査した Bar REPLICA と El, france の記録。KOZA と GATE2 は既存の店舗データを再掲載しただけで、この台帳では Google 照合をやり直していない。
 
 ## 公開中店舗
 
@@ -100,4 +100,4 @@ El, franceの個別ページをブラウザーで再読み込みして確認。�
 
 ## 対象外の店舗
 
-Bar CHURA kin、豚豚豚、MIMO$A KOZA、MIMO$A GATE2、Heaven's Wagyu Sandwich GATE2は、最新の公開範囲指定により公式サイトで非表示。再掲載の指示があるまでAIO施策の公開対象に含めない。
+Bar CHURA kin、豚豚豚、Heaven's Wagyu Sandwich GATE2は非公開のまま。MIMO$A KOZA と MIMO$A GATE2 は 2026-12-09 に公開対象へ戻した。掲載する名前、説明、画像、リンク、住所は既存の店舗データのままで、営業時間と電話は未登録。

@@ -2,15 +2,21 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { stores, publicStores, getStore, storePath } from '../lib/stores.ts'
 
-test('the public inventory shows only Bar REPLICA and El, france', () => {
+test('the public inventory shows Bar REPLICA, MIMO$A KOZA, MIMO$A GATE2, and El, france', () => {
   assert.deepEqual(publicStores.map((store) => store.slug), [
     'bar-replica',
+    'mimosa-koza',
+    'mimosa-gate2',
     'el-france',
   ])
-  for (const slug of ['bar-chura-kin', 'tontonton', 'mimosa-koza', 'mimosa-gate2', 'heavens-wagyu-sandwich-gate2']) {
+  for (const slug of ['bar-chura-kin', 'tontonton', 'heavens-wagyu-sandwich-gate2']) {
     assert.equal(stores.find((store) => store.slug === slug)?.isPublic, false)
     assert.equal(getStore(slug), undefined)
   }
+  assert.equal(getStore('mimosa-koza')?.name, 'MIMO$A KOZA')
+  assert.equal(getStore('mimosa-koza')?.status, 'open')
+  assert.equal(getStore('mimosa-gate2')?.name, 'MIMO$A GATE2')
+  assert.equal(getStore('mimosa-gate2')?.status, 'preopening')
   assert.equal(stores.find((store) => store.slug === 'tontonton')?.isPublic, false)
   assert.equal(getStore('bar-replica')?.name, 'Bar REPLICA')
   assert.equal(getStore('el-france')?.status, 'open')

@@ -76,7 +76,8 @@ export const stores: Store[] = [
     slug: 'mimosa-koza',
     name: 'MIMO$A KOZA',
     status: 'open',
-    isPublic: false,
+    isPublic: true,
+    sitemapLastModified: '2026-12-09',
     category: 'ClothingStore',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
@@ -92,7 +93,8 @@ export const stores: Store[] = [
     slug: 'mimosa-gate2',
     name: 'MIMO$A GATE2',
     status: 'preopening',
-    isPublic: false,
+    isPublic: true,
+    sitemapLastModified: '2026-12-09',
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
