@@ -1,3 +1,5 @@
 period,store_slug,google_ai_impressions,bing_ai_citations,gbp_directions,gbp_calls,gbp_website_clicks,reservations_or_orders,notes
 initial-baseline-pending,bar-replica,,,,,,,gsc_restricted_user_pending;bing_read_only_pending;gbp_metrics_pending_user_share
 initial-baseline-pending,el-france,,,,,,,gsc_restricted_user_pending;bing_read_only_pending;gbp_metrics_pending_user_share;gbp_status_needs_confirmation
+initial-baseline-pending,mimosa-koza,,,,,,,not_collected;hours_user_stated_fri_sat_sun_13:00-24:00
+initial-baseline-pending,mimosa-gate2,,,,,,,not_collected;preopening_hours_unconfirmed

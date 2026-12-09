@@ -86,6 +86,7 @@ export const stores: Store[] = [
     },
     image: '/images/spots/mimosa.png',
     address: { ja: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702', en: 'Happiness Plaza Building 702, 1-25-8 Moromizato, Okinawa, Okinawa 904-0032, Japan', streetAddress: 'Happiness Plaza Building 702, 1-25-8 Moromizato', locality: 'Okinawa', postalCode: '904-0032' },
+    hours: { ja: '営業時間 金土日 13:00–24:00', en: 'Hours Friday, Saturday, Sunday 13:00–24:00' },
     mapUrl: 'https://maps.app.goo.gl/797o4TCYbXZWMYn26',
     contactUrl: 'https://www.instagram.com/mimosa.koza/',
   },

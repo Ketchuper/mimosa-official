@@ -38,6 +38,20 @@ test('the public inventory shows Bar REPLICA, MIMO$A KOZA, MIMO$A GATE2, and El,
   assert.ok(elFrance?.mapUrl)
 })
 
+test('MIMO$A KOZA shows the stated open days and hours, without a phone or a closed-day line', () => {
+  const koza = stores.find((store) => store.slug === 'mimosa-koza')
+  assert.deepEqual(koza?.hours, {
+    ja: '営業時間 金土日 13:00–24:00',
+    en: 'Hours Friday, Saturday, Sunday 13:00–24:00',
+  })
+  assert.equal(koza?.phone, undefined)
+  assert.doesNotMatch(`${koza?.hours?.ja} ${koza?.hours?.en}`, /定休|closed|Closed/)
+  const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
+  assert.equal(gate2?.status, 'preopening')
+  assert.equal(gate2?.hours, undefined)
+  assert.equal(gate2?.phone, undefined)
+})
+
 test('public store area labels use only formal prefecture and city names', () => {
   assert.equal(stores.find((store) => store.slug === 'mimosa-koza')?.area.ja, '沖縄県沖縄市')
   assert.equal(stores.find((store) => store.slug === 'mimosa-gate2')?.area.ja, '沖縄県沖縄市')

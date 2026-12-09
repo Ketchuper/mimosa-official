@@ -14,6 +14,7 @@ import { Footer } from "@/components/footer"
 import type { Metadata } from 'next'
 import { homepageJsonLd } from '@/lib/site-structured-data'
 import { SITE_URL, sitePageMetadata } from '@/lib/store-seo'
+import { publicStores, storePath } from '@/lib/stores'
 
 export const metadata: Metadata = sitePageMetadata({
   title: 'MIMO$A | Creative crew BASED IN OKINAWA',
@@ -23,7 +24,12 @@ export const metadata: Metadata = sitePageMetadata({
 })
 
 export default function Home() {
-  const jsonLd = homepageJsonLd(SITE_URL)
+  const jsonLd = homepageJsonLd(SITE_URL, publicStores.map((store) => ({
+    name: store.name,
+    path: storePath(store.slug, 'ja'),
+    description: store.copy.ja.description,
+    businessId: store.status === 'open' ? `${SITE_URL}${storePath(store.slug, 'ja')}#business` : undefined,
+  })))
 
   return (
     <>
