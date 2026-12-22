@@ -50,7 +50,7 @@ test('localized pages identify the same business and only link matching profiles
 })
 
 test('preopening stores do not claim an open street business', () => {
-  const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
+  const gate2 = stores.find((store) => store.slug === 'heavens-wagyu-sandwich-gate2')
   const koza = stores.find((store) => store.slug === 'mimosa-koza')
   assert.equal(localBusinessJsonLd(gate2, 'ja'), undefined)
   const kozaData = localBusinessJsonLd(koza, 'ja')
@@ -70,10 +70,10 @@ test('El, france has no closure claim in its public copy or SEO metadata', () =>
   assert.doesNotMatch(`${metadata.title} ${metadata.description} ${elFrance.copy.en.description} ${elFrance.copy.ja.category} ${elFrance.copy.ja.description}`, /閉店|閉業|Closed|formerly|no longer open|過去に運営/i)
 })
 
-test('metadata identifies each language and gives unopened stores truthful titles', () => {
+test('metadata identifies each language and does not describe the soft-open bar as unopened', () => {
   const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
   const metadata = storeMetadata(gate2, 'en')
-  assert.match(metadata.title, /Preparing to open/)
+  assert.doesNotMatch(metadata.title, /Preparing to open/)
   assert.equal(metadata.alternates.canonical, '/en/shops/mimosa-gate2')
   assert.equal(metadata.alternates.languages.ja, '/shops/mimosa-gate2')
 })

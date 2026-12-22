@@ -1,0 +1,29 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { getStore, stores } from '../lib/stores.ts'
+import { storeMetadata, localBusinessJsonLd } from '../lib/store-seo.ts'
+import { readFileSync } from 'node:fs'
+test('GATE2 reflects its karaoke soft opening and verified access in both languages', () => {
+ const gate = getStore('mimosa-gate2')
+ assert.equal(gate.status, 'open')
+ assert.match(gate.copy.ja.description, /カラオケバー/)
+ assert.match(gate.copy.en.description, /karaoke bar/i)
+ assert.match(gate.hours.ja, /金・土.*19:00/)
+ assert.match(gate.hours.en, /Friday.*Saturday.*19:00/)
+ assert.match(gate.address.ja, /知念アパート.*301/)
+ assert.match(gate.address.en, /Chinen Apartment.*Room 301/)
+ assert.match(gate.mapUrl, /www.google.com\/maps\/place\/MIMO/)
+ assert.equal(gate.contactUrl, 'https://www.instagram.com/mimosa.gate2/')
+ assert.doesNotMatch(storeMetadata(gate,'ja').title, /開業準備中/)
+ assert.equal(localBusinessJsonLd(gate,'en').hasMap,gate.mapUrl)
+ assert.equal(localBusinessJsonLd(gate,'en').openingHoursSpecification,undefined)
+ assert.equal(stores.find(s => s.slug === 'heavens-wagyu-sandwich-gate2').status,'preopening')
+})
+test('FAQ and AI guide do not assert that GATE2 is unopened', () => {
+ const faq=readFileSync(new URL('../lib/faq.ts',import.meta.url),'utf8')
+ const guide=readFileSync(new URL('../public/llms.txt',import.meta.url),'utf8')
+ assert.match(faq, /金・土.*19:00/)
+ assert.match(faq, /Chinen Apartment.*Room 301/)
+ assert.match(guide,/karaoke bar.*19:00/i)
+ assert.doesNotMatch(guide,/Bar preparing to open in Chuo/)
+})

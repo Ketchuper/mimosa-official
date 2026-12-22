@@ -6,7 +6,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
   ja: [
     {
       question: '公式サイトの Our shop に載っている店舗はどれですか？',
-      answer: 'Bar REPLICA（沖縄県名護市、ミュージックバー）、MIMO$A KOZA（沖縄県沖縄市、古着・カルチャー）、MIMO$A GATE2（沖縄県沖縄市、開業準備中）、El, france（沖縄県名護市、鉄板焼きステーキ）です。',
+      answer: 'Bar REPLICA（沖縄県名護市、ミュージックバー）、MIMO$A KOZA（沖縄県沖縄市、古着・カルチャー）、MIMO$A GATE2（沖縄県沖縄市、カラオケバー）、El, france（沖縄県名護市、鉄板焼きステーキ）です。',
     },
     {
       question: 'MIMO$A KOZA の営業時間は？',
@@ -18,7 +18,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'MIMO$A GATE2 は営業していますか？',
-      answer: '開業準備中です。開業日と営業時間は確定後に案内します。掲載住所は〒904-0004 沖縄県沖縄市中央1丁目27-11-3F です。',
+      answer: 'カラオケバーとしてプレオープン中です。金・土 19:00から営業。〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室。最新の営業情報は https://www.instagram.com/mimosa.gate2/ をご確認ください。',
     },
     {
       question: 'Bar REPLICA の所在地と営業時間は？',
@@ -36,7 +36,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
   en: [
     {
       question: 'Which shops are listed in Our shop?',
-      answer: 'Bar REPLICA (Nago, Okinawa, music bar), MIMO$A KOZA (Okinawa City, vintage clothing and culture), MIMO$A GATE2 (Okinawa City, preparing to open), and El, france (Nago, Okinawa, teppanyaki steak).',
+      answer: 'Bar REPLICA (Nago, Okinawa, music bar), MIMO$A KOZA (Okinawa City, vintage clothing and culture), MIMO$A GATE2 (Okinawa City, karaoke bar), and El, france (Nago, Okinawa, teppanyaki steak).',
     },
     {
       question: 'What are MIMO$A KOZA’s hours?',
@@ -48,7 +48,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'Is MIMO$A GATE2 open?',
-      answer: 'It is preparing to open. The opening date and hours will be announced when confirmed. The published address is 〒904-0004 沖縄県沖縄市中央1丁目27-11-3F.',
+      answer: 'It is a karaoke bar in its soft-opening period, open Fridays and Saturdays from 19:00. Find it at Chinen Apartment 3F, Room 301, 1-27-11 Chuo, Okinawa City. Check https://www.instagram.com/mimosa.gate2/ for the latest opening information.',
     },
     {
       question: 'Where is Bar REPLICA, and what hours are published?',
