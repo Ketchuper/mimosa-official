@@ -99,8 +99,8 @@ export const stores: Store[] = [
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: 'カラオケバー', description: '沖縄市・コザのゲート通りにあるカラオケバー。プレオープン期間中は金・土の19:00から営業しています。知念アパート3階301号室へお越しください。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ', '金・土 19:00〜', '知念アパート 3F・301'] },
-      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate Street in Koza, Okinawa City. During our soft opening, we open Fridays and Saturdays from 19:00. Find us in Chinen Apartment, 3F, Room 301. Check our official Instagram for the latest opening information.', highlights: ['Karaoke', 'FRI & SAT from 7 PM', 'Chinen Apartment 3F · Room 301'] },
+      ja: { category: 'カラオケバー', description: '沖縄市・コザのゲート通りにあるカラオケバー。プレオープン期間中は金・土の19:00から営業しています。知念アパート3階301号室へお越しください。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'] },
+      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate Street in Koza, Okinawa City. During our soft opening, we open Fridays and Saturdays from 19:00. Find us in Chinen Apartment, 3F, Room 301. Check our official Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'] },
     },
     image: '/images/spots/gate2.jpg',
     address: { ja: '〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室', en: 'Chinen Apartment 3F, Room 301, 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan', streetAddress: 'Chinen Apartment 3F, Room 301, 1-27-11 Chuo', locality: 'Okinawa', postalCode: '904-0004' },
