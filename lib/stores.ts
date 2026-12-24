@@ -99,13 +99,13 @@ export const stores: Store[] = [
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: 'カラオケバー', description: '沖縄市・コザのゲート通りにあるカラオケバー。プレオープン期間中は金・土の19:00から営業しています。知念アパート3階301号室へお越しください。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'] },
-      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate Street in Koza, Okinawa City. During our soft opening, we open Fridays and Saturdays from 19:00. Find us in Chinen Apartment, 3F, Room 301. Check our official Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'] },
+      ja: { category: 'カラオケバー', description: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。金・土19:00から営業。建物横の階段から知念アパート3階301号室へ。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'] },
+      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City. Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Open Friday and Saturday from 7 PM. Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F). Check Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'] },
     },
     image: '/images/spots/gate2.jpg',
-    address: { ja: '〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室', en: 'Chinen Apartment 3F, Room 301, 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan', streetAddress: 'Chinen Apartment 3F, Room 301, 1-27-11 Chuo', locality: 'Okinawa', postalCode: '904-0004' },
-    hours: { ja: '営業時間 金・土 19:00〜（プレオープン）', en: 'Friday & Saturday from 19:00 (soft opening)' },
-    mapUrl: 'https://www.google.com/maps/place/MIMO$A+GATE2/@26.3368893,127.7977675,17z/data?hl=ja',
+    address: { ja: '〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室', en: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan', streetAddress: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo', locality: 'Okinawa City', postalCode: '904-0004' },
+    hours: { ja: '営業時間 金・土 19:00〜', en: 'Friday & Saturday from 19:00' },
+    mapUrl: 'https://www.google.com/maps/place/MIMO$A+GATE2/@26.3368893,127.7977675,17z/data=!3m1!4b1!4m6!3m5!1s0x34e51362b6929dc7:0xaa87f729d43ac639!8m2!3d26.3368893!4d127.7977675!16s%2Fg%2F11p7pz99m2?hl=ja&entry=ttu',
     contactUrl: 'https://www.instagram.com/mimosa.gate2/',
   },
   {
