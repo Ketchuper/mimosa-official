@@ -9,11 +9,12 @@ export type Store = {
   sitemapLastModified?: string
   category: 'BarOrPub' | 'Restaurant' | 'ClothingStore'
   area: { ja: string; en: string }
-  copy: Record<Locale, { category: string; description: string; highlights: string[] }>
+  copy: Record<Locale, { category: string; description: string; highlights: string[]; detail?: { summary: string; pricing: string; entrance: string; latestInfo: string } }>
   image?: string
   address?: { ja: string; en: string; streetAddress: string; locality: string; postalCode: string }
   hours?: { ja: string; en: string }
   phone?: string
+  geo?: { latitude: number; longitude: number }
   mapUrl?: string
   contactUrl?: string
   externalSiteUrl?: string
@@ -46,8 +47,8 @@ export const stores: Store[] = [
     category: 'BarOrPub',
     area: { ja: '沖縄県名護市', en: 'Nago, Okinawa' },
     copy: {
-      ja: { category: 'ミュージックバー', description: '名護市城のバー。ダーツとカラオケを楽しめる夜のスポットです。', highlights: ['ダーツ', 'カラオケ', '名護市城'] },
-      en: { category: 'Music bar', description: 'A bar in Nago, Okinawa, where guests can enjoy darts and karaoke.', highlights: ['Darts', 'Karaoke', 'Central Nago'] },
+      ja: { category: 'ミュージックバー', description: '名護市城のダーツ・カラオケバー。', highlights: ['ダーツ', 'カラオケ'] },
+      en: { category: 'Music bar', description: 'A bar in Nago, Okinawa, with darts and karaoke.', highlights: ['Darts', 'Karaoke'] },
     },
     image: '/images/spots/replica.png',
     address: { ja: '〒905-0013 沖縄県名護市城1-1-17', en: '1-1-17 Gusuku, Nago, Okinawa 905-0013, Japan', streetAddress: '1-1-17 Gusuku', locality: 'Nago', postalCode: '905-0013' },
@@ -81,11 +82,11 @@ export const stores: Store[] = [
     category: 'ClothingStore',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: '古着・カルチャー', description: '沖縄市の古着と音楽のショップ。ヴィンテージを中心にしたセレクトとイベントを発信しています。', highlights: ['ヴィンテージ', 'セレクト古着', '音楽イベント'] },
-      en: { category: 'Vintage clothing and culture', description: 'A vintage clothing and music shop in Okinawa City, sharing selected pieces and events.', highlights: ['Vintage clothing', 'Selected pieces', 'Music events'] },
+      ja: { category: '古着・カルチャー', description: '沖縄市コザの古着ショップ。ヴィンテージ古着と音楽イベントを楽しめます。', highlights: ['ヴィンテージ', '音楽イベント'] },
+      en: { category: 'Vintage clothing and culture', description: 'A vintage clothing shop in Koza, Okinawa City, also hosting music events.', highlights: ['Vintage clothing', 'Music events'] },
     },
     image: '/images/spots/mimosa.png',
-    address: { ja: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702', en: 'Happiness Plaza Building 702, 1-25-8 Moromizato, Okinawa, Okinawa 904-0032, Japan', streetAddress: 'Happiness Plaza Building 702, 1-25-8 Moromizato', locality: 'Okinawa', postalCode: '904-0032' },
+    address: { ja: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702', en: 'Happiness Plaza Building 702, 1-25-8 Moromizato, Okinawa City, Okinawa 904-0032, Japan', streetAddress: 'Happiness Plaza Building 702, 1-25-8 Moromizato', locality: 'Okinawa City', postalCode: '904-0032' },
     hours: { ja: '営業時間 金土日 13:00–24:00', en: 'Hours Friday, Saturday, Sunday 13:00–24:00' },
     mapUrl: 'https://maps.app.goo.gl/797o4TCYbXZWMYn26',
     contactUrl: 'https://www.instagram.com/mimosa.koza/',
@@ -99,12 +100,13 @@ export const stores: Store[] = [
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: 'カラオケバー', description: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。金・土19:00から営業。建物横の階段から知念アパート3階301号室へ。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'] },
-      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City. Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Open Friday and Saturday from 7 PM. Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F). Check Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'] },
+      ja: { category: 'カラオケバー', description: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。金・土19:00から営業。建物横の階段から知念アパート3階301号室へ。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'], detail: { summary: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。', pricing: '時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。', entrance: '建物横の階段から知念アパート3階301号室へ。', latestInfo: '最新の営業情報は公式Instagramをご確認ください。' } },
+      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City. Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Open Friday and Saturday from 7 PM. Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F). Check Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'], detail: { summary: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City.', pricing: 'Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD).', entrance: 'Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F).', latestInfo: 'Check Instagram for the latest opening information.' } },
     },
-    image: '/images/spots/gate2.jpg',
+    image: '/images/spots/gate2-karaoke.png',
     address: { ja: '〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室', en: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan', streetAddress: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo', locality: 'Okinawa City', postalCode: '904-0004' },
     hours: { ja: '営業時間 金・土 19:00〜', en: 'Friday & Saturday from 19:00' },
+    geo: { latitude: 26.3368893, longitude: 127.7977675 },
     mapUrl: 'https://www.google.com/maps/place/MIMO$A+GATE2/@26.3368893,127.7977675,17z/data=!3m1!4b1!4m6!3m5!1s0x34e51362b6929dc7:0xaa87f729d43ac639!8m2!3d26.3368893!4d127.7977675!16s%2Fg%2F11p7pz99m2?hl=ja&entry=ttu',
     contactUrl: 'https://www.instagram.com/mimosa.gate2/',
   },
@@ -136,7 +138,7 @@ export const stores: Store[] = [
       en: { category: 'Teppanyaki steak', description: 'A teppanyaki steak restaurant in Nago, Okinawa.', highlights: [] },
     },
     image: '/images/spots/elfrance.png',
-    address: { ja: '〒905-0016 沖縄県名護市大東1丁目7-14', en: '1-7-14 Daito, Nago, Okinawa 905-0016, Japan', streetAddress: '1-7-14 Daito', locality: 'Nago', postalCode: '905-0016' },
+    address: { ja: '〒905-0016 沖縄県名護市大東1丁目7-14', en: '1-7-14 Ohigashi, Nago, Okinawa 905-0016, Japan', streetAddress: '1-7-14 Ohigashi', locality: 'Nago', postalCode: '905-0016' },
     hours: { ja: '営業時間 11:30–22:00（ラストオーダー 21:30）', en: 'Hours 11:30–22:00 (last order 21:30)' },
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E3%80%92905-0016%20%E6%B2%96%E7%B8%84%E7%9C%8C%E5%90%8D%E8%AD%B7%E5%B8%82%E5%A4%A7%E6%9D%B11%E4%B8%81%E7%9B%AE7-14',
   },

@@ -45,7 +45,7 @@ export function storeMetadata(store: Store, locale: Locale) {
   const statusLabel = store.status === 'preopening'
     ? (locale === 'ja' ? '・開業準備中' : ' · Preparing to open')
     : ''
-  const title = `${store.name} | ${store.area[locale]}${statusLabel} | MIMO$A`
+  const title = `${store.name} | ${store.copy[locale].category} · ${store.area[locale]}${statusLabel}`
   const path = pathFor(store, locale)
   return {
     title,
@@ -89,6 +89,7 @@ export function localBusinessJsonLd(store: Store, locale: Locale) {
       addressCountry: 'JP',
     },
     hasMap: store.mapUrl,
+    geo: store.geo ? { '@type': 'GeoCoordinates', ...store.geo } : undefined,
     image: store.image ? `${SITE_URL}${store.image}` : undefined,
     telephone: store.phone,
     sameAs: store.contactUrl ? [store.contactUrl] : undefined,

@@ -48,3 +48,15 @@ test('proposed Gate2 copy gives consistent visit hours, pricing, entrance and av
  assert.equal(gate.address.locality,'Okinawa City')
  assert.match(gate.mapUrl,/0xaa87f729d43ac639/)
 })
+
+test('GATE2 uses its authorized karaoke image and exact Google pin for both languages', () => {
+ const gate = getStore('mimosa-gate2')
+ for(const lang of ['ja','en']) {
+   const ld = localBusinessJsonLd(gate, lang)
+   assert.deepEqual(ld.geo, {'@type':'GeoCoordinates',latitude:26.3368893,longitude:127.7977675})
+   assert.equal(ld.image,'https://www.m-i-m-o-s-a.com/images/spots/gate2-karaoke.png')
+   assert.equal(storeMetadata(gate,lang).openGraph.images[0],gate.image)
+   assert.ok(storeMetadata(gate,lang).title.includes(gate.copy[lang].category))
+ }
+ assert.equal(readFileSync(new URL('../public/images/spots/gate2-karaoke.png',import.meta.url)).subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+})

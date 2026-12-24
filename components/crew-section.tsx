@@ -328,10 +328,7 @@ const CARD_BY_ID: Record<number, typeof DaWinCard> = {
   3: TeihenCard,
 };
 
-export function CrewSection({ locale = "ja" }: { locale?: "ja" | "en" }) {
-  const crewLead = locale === "en"
-    ? "The creative core of MIMO$A, where personalities meet."
-    : "個性が交差する、MIMO$Aのクリエイティブ・コア。";
+export function CrewSection({}: { locale?: "ja" | "en" }) {
   return (
     <section id="crew" className="py-24 md:py-32 px-4 md:px-8 bg-background">
       <div className="max-w-6xl mx-auto">
@@ -345,9 +342,6 @@ export function CrewSection({ locale = "ja" }: { locale?: "ja" | "en" }) {
           <h2 className="font-[var(--font-display)] text-5xl md:text-7xl text-foreground">
             THE <span className="text-primary neon-glow">CREW</span>
           </h2>
-          <p className="text-muted-foreground text-sm mt-3 tracking-[0.2em] uppercase">
-            {crewLead}
-          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

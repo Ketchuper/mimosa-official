@@ -5,7 +5,7 @@ export type FaqItem = { question: string; answer: string }
 export const faqItems: Record<Locale, FaqItem[]> = {
   ja: [
     {
-      question: '公式サイトの Our shop に載っている店舗はどれですか？',
+      question: '店舗はどこにありますか？',
       answer: 'Bar REPLICA（沖縄県名護市、ミュージックバー）、MIMO$A KOZA（沖縄県沖縄市、古着・カルチャー）、MIMO$A GATE2（沖縄県沖縄市、カラオケバー）、El, france（沖縄県名護市、鉄板焼きステーキ）です。',
     },
     {
@@ -35,7 +35,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
   ],
   en: [
     {
-      question: 'Which shops are listed in Our shop?',
+      question: 'Where are your shops?',
       answer: 'Bar REPLICA (Nago, Okinawa, music bar), MIMO$A KOZA (Okinawa City, vintage clothing and culture), MIMO$A GATE2 (Okinawa City, karaoke bar), and El, france (Nago, Okinawa, teppanyaki steak).',
     },
     {
@@ -44,23 +44,23 @@ export const faqItems: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'Where is MIMO$A KOZA?',
-      answer: '〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702. Instagram: https://www.instagram.com/mimosa.koza/',
+      answer: 'Happiness Plaza Building 702, 1-25-8 Moromizato, Okinawa City, Okinawa 904-0032, Japan. Instagram: https://www.instagram.com/mimosa.koza/',
     },
     {
       question: 'Is MIMO$A GATE2 open?',
       answer: 'Yes. It is a karaoke bar open Fridays and Saturdays from 19:00. Karaoke is free. All-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Take the side stairs to Chinen Apartment, Room 301 (3F), 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan. Check https://www.instagram.com/mimosa.gate2/ for the latest opening information.',
     },
     {
-      question: 'Where is Bar REPLICA, and what hours are published?',
-      answer: '〒905-0013 沖縄県名護市城1-1-17. Hours 19:00–0:00. Instagram: https://www.instagram.com/replica.nago/',
+      question: 'Where is Bar REPLICA, and when is it open?',
+      answer: '1-1-17 Gusuku, Nago, Okinawa 905-0013, Japan. Hours 19:00–0:00. Instagram: https://www.instagram.com/replica.nago/',
     },
     {
-      question: 'Where is El, france, and what hours are published?',
-      answer: '〒905-0016 沖縄県名護市大東1丁目7-14. Hours 11:30–22:00 (last order 21:30).',
+      question: 'Where is El, france, and when is it open?',
+      answer: '1-7-14 Ohigashi, Nago, Okinawa 905-0016, Japan. Hours 11:30–22:00 (last order 21:30).',
     },
     {
       question: 'How do I contact the company?',
-      answer: 'Email contact@m-i-m-o-s-a.com. Official Instagram: https://www.instagram.com/mimosa.mybrain/. Address: 〒904-0032 沖縄県沖縄市諸見里1丁目25-8 ハピネスプラザビル702. Representative Director: 中原 大輔（Daisuke Nakahara）. Capital: 1,000,000 yen.',
+      answer: 'Email contact@m-i-m-o-s-a.com. Official Instagram: https://www.instagram.com/mimosa.mybrain/. Address: Happiness Plaza Building 702, 1-25-8 Moromizato, Okinawa City, Okinawa 904-0032, Japan. Representative Director: 中原 大輔（Daisuke Nakahara）. Capital: 1,000,000 yen.',
     },
   ],
 }

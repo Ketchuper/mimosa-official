@@ -48,9 +48,6 @@ export function BusinessSection({ locale = "ja" }: { locale?: Locale }) {
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease }}
         >
-          <p className="text-xs font-medium uppercase tracking-widest text-primary/90 mb-3">
-            APPAREL & CULTURE
-          </p>
           <h3 className="font-[var(--font-display)] text-4xl md:text-5xl text-foreground mb-4 leading-tight">
             <span className="text-primary neon-glow">MIMO$A APPAREL</span>
           </h3>

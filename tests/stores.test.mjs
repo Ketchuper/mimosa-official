@@ -89,8 +89,8 @@ test('El, france has the supplied Nago address and a matching Google Maps search
   const elFrance = stores.find((store) => store.slug === 'el-france')
   assert.deepEqual(elFrance?.address, {
     ja: '〒905-0016 沖縄県名護市大東1丁目7-14',
-    en: '1-7-14 Daito, Nago, Okinawa 905-0016, Japan',
-    streetAddress: '1-7-14 Daito',
+    en: '1-7-14 Ohigashi, Nago, Okinawa 905-0016, Japan',
+    streetAddress: '1-7-14 Ohigashi',
     locality: 'Nago',
     postalCode: '905-0016',
   })
@@ -100,6 +100,6 @@ test('El, france has the supplied Nago address and a matching Google Maps search
 
 test('requested CHURA and wagyu sandwich photos are assigned to their shops', () => {
   assert.equal(stores.find((store) => store.slug === 'bar-chura-kin')?.image, '/images/spots/churakin.png')
-  assert.equal(stores.find((store) => store.slug === 'mimosa-gate2')?.image, '/images/spots/gate2.jpg')
+  assert.equal(stores.find((store) => store.slug === 'mimosa-gate2')?.image, '/images/spots/gate2-karaoke.png')
   assert.equal(stores.find((store) => store.slug === 'heavens-wagyu-sandwich-gate2')?.image, '/images/spots/gate2.jpg')
 })

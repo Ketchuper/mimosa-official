@@ -13,11 +13,9 @@ export function SpotsSection({ locale = 'ja' }: { locale?: Locale }) {
     <section id="spots" className="bg-background px-4 py-24 text-foreground md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-12 md:mb-16">
-          <p className="mb-2 text-xs uppercase tracking-[0.3em] text-muted-foreground/70">Physical Shop</p>
           <h2 className="font-[var(--font-display)] text-5xl text-foreground md:text-7xl">
             {getSectionTitles(locale).spots.prefix}<span className="text-primary neon-glow">{getSectionTitles(locale).spots.highlight}</span>
           </h2>
-          <p className="mt-3 max-w-xl text-sm text-muted-foreground">{copy.shopsLead}</p>
         </motion.div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
           {publicStores.map((store, index) => (

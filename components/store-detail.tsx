@@ -34,15 +34,25 @@ export function StoreDetail({ store, locale }: { store: Store; locale: Locale })
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-primary">{store.area[locale]}</p>
             <h1 className="font-[var(--font-display)] text-5xl leading-tight md:text-7xl">{store.name}</h1>
             <p className="mt-5 text-lg text-white/70">{copy.category}</p>
-            <p className="mt-8 max-w-2xl text-base leading-8 text-white/85 md:text-lg">{copy.description}</p>
+            {copy.detail ? (
+              <>
+                <p className="mt-6 max-w-2xl text-base leading-8 text-white/85 md:text-lg">{copy.detail.summary}</p>
+                <div className="mt-4 rounded-lg border border-white/15 px-4 py-3">
+                  <p className="font-semibold leading-7 text-foreground">{copy.detail.pricing}</p>
+                  {store.hours && <p className="mt-2 text-sm text-white/80">{store.hours[locale]}</p>}
+                </div>
+              </>
+            ) : store.slug !== 'el-france' ? (
+              <p className="mt-8 max-w-2xl text-base leading-8 text-white/85 md:text-lg">{copy.description}</p>
+            ) : null}
             {store.status === 'preopening' && (
               <p className="mt-8 inline-block rounded-full border border-primary/70 px-4 py-2 text-sm font-bold text-primary">
                 {en ? 'Preparing to open' : '開業準備中'}
               </p>
             )}
             {copy.highlights.length > 0 && (
-              <section className="mt-12" aria-label={en ? 'Highlights' : '特徴'}>
-                <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-primary">{en ? 'Highlights' : 'この店について'}</h2>
+              <section className="mt-6" aria-label={en ? 'Highlights' : '特徴'}>
+                <h2 className="sr-only">{en ? 'Highlights' : '特徴'}</h2>
                 <ul className="flex flex-wrap gap-2">
                   {copy.highlights.map((highlight) => <li key={highlight} className="rounded-full border border-white/20 px-4 py-2 text-sm">{highlight}</li>)}
                 </ul>
@@ -66,12 +76,14 @@ export function StoreDetail({ store, locale }: { store: Store; locale: Locale })
             <>
               {store.address && <p className="mt-5 text-white/80">{store.address[locale]}</p>}
               {!store.address && <p className="mt-5 text-white/80">{store.area[locale]}</p>}
-              {store.hours && <p className="mt-2 text-white/80">{store.hours[locale]}</p>}
+              {store.hours && !copy.detail && <p className="mt-2 text-white/80">{store.hours[locale]}</p>}
+              {copy.detail && <p className="mt-2 text-white/80">{copy.detail.entrance}</p>}
               {!store.hours && <p className="mt-2 text-sm text-white/60">{en ? 'Please check the latest hours before visiting.' : '営業時間は来店前に最新情報をご確認ください。'}</p>}
               <div className="mt-7 flex flex-wrap gap-3">
                 {store.mapUrl && <a className="rounded bg-primary px-5 py-3 font-bold text-black hover:opacity-85" href={store.mapUrl} target="_blank" rel="noopener noreferrer">{en ? 'Google Maps' : 'Googleマップ'}</a>}
                 {store.contactUrl && <a className="rounded border border-white/30 px-5 py-3 font-bold hover:border-primary" href={store.contactUrl} target="_blank" rel="noopener noreferrer">{en ? 'Instagram' : 'インスタグラム'}</a>}
               </div>
+              {copy.detail && <p className="mt-3 text-sm text-white/70">{copy.detail.latestInfo}</p>}
             </>
           ) : store.status === 'preopening' ? (
             <>

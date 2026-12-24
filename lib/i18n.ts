@@ -17,14 +17,14 @@ export const sectionTitles: Record<
   en: {
     business: { prefix: "OUR ", highlight: "BUSINESS" },
     news: { prefix: "LATEST ", highlight: "NEWS" },
-    spots: { prefix: "OUR ", highlight: "SHOP" },
+    spots: { prefix: "OUR ", highlight: "SHOPS" },
     apparel: { prefix: "MIMO$A ", highlight: "APPAREL" },
     contact: "CONTACT",
   },
   ja: {
     business: { prefix: "OUR ", highlight: "BUSINESS" },
     news: { prefix: "LATEST ", highlight: "NEWS" },
-    spots: { prefix: "OUR ", highlight: "SHOP" },
+    spots: { prefix: "OUR ", highlight: "SHOPS" },
     apparel: { prefix: "MIMO$A ", highlight: "APPAREL" },
     contact: "CONTACT",
   },

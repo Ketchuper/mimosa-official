@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
+import { copyFor } from "@/lib/site-copy"
 
 export function BookUsCta({ locale = "ja" }: { locale?: "ja" | "en" }) {
   return (
@@ -45,9 +46,7 @@ export function BookUsCta({ locale = "ja" }: { locale?: "ja" | "en" }) {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {locale === "en"
-            ? "We are looking for partners and sponsors to create entertainment together, without being boxed into one format."
-            : "枠に囚われないエンターテインメントを共に創り上げる、パートナー・協賛企業を募集しています。"}
+          {copyFor(locale).bookBody}
         </motion.p>
 
         {/* CTA Button */}
