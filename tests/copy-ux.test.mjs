@@ -44,12 +44,14 @@ test('GATE2 has concise presentation of prices and entry while retaining full SE
   for (const lang of ['ja', 'en']) {
     const copy = gate.copy[lang]
     assert.ok(copy.detail)
-    for (const price of ['$10', '$30', '$50']) assert.ok(copy.detail.pricing.includes(price))
-    for (const phrase of [copy.detail.summary, copy.detail.entrance, copy.detail.pricing]) {
+    for (const price of lang === 'ja' ? ['女性千円','男性三千円','男性五千円'] : ['$10', '$30', '$50']) assert.ok(copy.detail.pricing.includes(price))
+    for (const phrase of [copy.detail.summary, copy.detail.pricing, gate.address[lang]]) {
       assert.ok(copy.description.includes(phrase))
       assert.ok(localBusinessJsonLd(gate, lang).description.includes(phrase))
       assert.ok(storeMetadata(gate, lang).description.includes(phrase))
     }
+    assert.doesNotMatch(copy.description, /階段|stairs/i)
+    assert.match(copy.detail.entrance, /階段|stairs/i)
   }
   assert.match(source('components/store-detail.tsx'), /copy\.detail\.pricing/)
   assert.match(source('components/store-detail.tsx'), /copy\.detail\.entrance/)

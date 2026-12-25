@@ -1,3 +1,5 @@
+import { gate2Facts, gate2MapUrl, gate2Description } from './gate2-facts.mjs'
+
 export type Locale = 'ja' | 'en'
 export type StoreStatus = 'open' | 'preopening'
 
@@ -11,13 +13,19 @@ export type Store = {
   area: { ja: string; en: string }
   copy: Record<Locale, { category: string; description: string; highlights: string[]; detail?: { summary: string; pricing: string; entrance: string; latestInfo: string } }>
   image?: string
-  address?: { ja: string; en: string; streetAddress: string; locality: string; postalCode: string }
+  address?: { ja: string; en: string; streetAddress: string; locality: string; postalCode: string; localizedPostal?: Partial<Record<Locale, { streetAddress: string; locality: string; region: string }>> }
   hours?: { ja: string; en: string }
+  openingHoursSpecification?: { dayOfWeek: string[]; opens: string; closes: string }[]
   phone?: string
   geo?: { latitude: number; longitude: number }
   mapUrl?: string
+  mapUrlEn?: string
   contactUrl?: string
   externalSiteUrl?: string
+}
+
+export function storeMapUrl(store: Store, locale: Locale) {
+  return locale === 'en' ? store.mapUrlEn ?? store.mapUrl : store.mapUrl
 }
 
 export const stores: Store[] = [
@@ -96,19 +104,21 @@ export const stores: Store[] = [
     name: 'MIMO$A GATE2',
     status: 'open',
     isPublic: true,
-    sitemapLastModified: '2026-12-23',
+    sitemapLastModified: '2026-12-25',
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: 'カラオケバー', description: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。金・土19:00から営業。建物横の階段から知念アパート3階301号室へ。最新の営業情報は公式Instagramをご確認ください。', highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'], detail: { summary: '沖縄市中央・コザのゲート通りにあるカラオケバー。カラオケは無料で歌い放題。', pricing: '時間無制限の飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。', entrance: '建物横の階段から知念アパート3階301号室へ。', latestInfo: '最新の営業情報は公式Instagramをご確認ください。' } },
-      en: { category: 'Karaoke bar', description: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City. Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Open Friday and Saturday from 7 PM. Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F). Check Instagram for the latest opening information.', highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'], detail: { summary: 'A karaoke bar on Gate 2 Street in Koza, Okinawa City.', pricing: 'Free karaoke and all-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD).', entrance: 'Take the stairs at the side of the building to Chinen Apartment, Room 301 (3F).', latestInfo: 'Check Instagram for the latest opening information.' } },
+      ja: { category: 'カラオケバー', description: gate2Description('ja'), highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'], detail: { summary: gate2Facts.summary.ja, pricing: gate2Facts.pricing.ja, entrance: gate2Facts.entrance.ja, latestInfo: gate2Facts.latestInfo.ja } },
+      en: { category: 'Karaoke bar', description: gate2Description('en'), highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'], detail: { summary: gate2Facts.summary.en, pricing: gate2Facts.pricing.en, entrance: gate2Facts.entrance.en, latestInfo: gate2Facts.latestInfo.en } },
     },
     image: '/images/spots/gate2-karaoke.png',
-    address: { ja: '〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3F 301号室', en: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan', streetAddress: 'Chinen Apartment, Room 301 (3F), 1-27-11 Chuo', locality: 'Okinawa City', postalCode: '904-0004' },
-    hours: { ja: '営業時間 金・土 19:00〜', en: 'Friday & Saturday from 19:00' },
+    address: gate2Facts.address,
+    hours: gate2Facts.hours,
+    openingHoursSpecification: gate2Facts.openingHoursSpecification,
     geo: { latitude: 26.3368893, longitude: 127.7977675 },
-    mapUrl: 'https://www.google.com/maps/place/MIMO$A+GATE2/@26.3368893,127.7977675,17z/data=!3m1!4b1!4m6!3m5!1s0x34e51362b6929dc7:0xaa87f729d43ac639!8m2!3d26.3368893!4d127.7977675!16s%2Fg%2F11p7pz99m2?hl=ja&entry=ttu',
-    contactUrl: 'https://www.instagram.com/mimosa.gate2/',
+    mapUrl: gate2MapUrl,
+    mapUrlEn: gate2MapUrl.replace('hl=ja', 'hl=en'),
+    contactUrl: gate2Facts.contactUrl,
   },
   {
     slug: 'heavens-wagyu-sandwich-gate2',

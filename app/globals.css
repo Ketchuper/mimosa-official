@@ -127,7 +127,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    cursor: none; /* User's existing style */
   }
 
   html {
@@ -138,6 +137,13 @@
 
 
 /* Custom Cursor */
+/* Keep the native cursor everywhere unless the custom pointer is active and visible. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  body:has(.custom-cursor[data-active="true"]) {
+    cursor: none;
+  }
+}
+
 .custom-cursor {
   position: fixed;
   left: 0;

@@ -56,6 +56,8 @@ export function CustomCursor() {
   return (
     <motion.div
       className="custom-cursor hidden md:block"
+      data-active={isVisible ? "true" : "false"}
+      aria-hidden="true"
       animate={{
         x: position.x - 10,
         y: position.y - 10,

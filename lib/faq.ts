@@ -1,4 +1,5 @@
 import type { Locale } from './stores'
+import { gate2Facts } from './gate2-facts.mjs'
 
 export type FaqItem = { question: string; answer: string }
 
@@ -18,7 +19,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'MIMO$A GATE2 は営業していますか？',
-      answer: '金・土19:00から営業するカラオケバーです。カラオケ無料・歌い放題。時間無制限飲み放題は女性$10、男性$30、男性の再入店付きプランは$50（米ドル表記）。〒904-0004 沖縄県沖縄市中央1丁目27-11 知念アパート3階301号室。建物横の階段から3階へ。最新の営業情報は https://www.instagram.com/mimosa.gate2/ をご確認ください。',
+      answer: `${gate2Facts.hours.ja}。${gate2Facts.summary.ja}${gate2Facts.pricing.ja}${gate2Facts.address.ja}。${gate2Facts.entrance.ja}最新の営業情報は ${gate2Facts.contactUrl} をご確認ください。`,
     },
     {
       question: 'Bar REPLICA の所在地と営業時間は？',
@@ -48,7 +49,7 @@ export const faqItems: Record<Locale, FaqItem[]> = {
     },
     {
       question: 'Is MIMO$A GATE2 open?',
-      answer: 'Yes. It is a karaoke bar open Fridays and Saturdays from 19:00. Karaoke is free. All-you-can-drink with no time limit: women $10, men $30, or men $50 with re-entry (USD). Take the side stairs to Chinen Apartment, Room 301 (3F), 1-27-11 Chuo, Okinawa City, Okinawa 904-0004, Japan. Check https://www.instagram.com/mimosa.gate2/ for the latest opening information.',
+      answer: `Yes. ${gate2Facts.hours.en} ${gate2Facts.summary.en} ${gate2Facts.pricing.en} ${gate2Facts.address.en}. ${gate2Facts.entrance.en} Check ${gate2Facts.contactUrl} for the latest opening information.`,
     },
     {
       question: 'Where is Bar REPLICA, and when is it open?',

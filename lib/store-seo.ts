@@ -72,6 +72,7 @@ export function localBusinessJsonLd(store: Store, locale: Locale) {
   if (store.status !== 'open' || !store.address) return undefined
 
   const url = `${SITE_URL}${pathFor(store, locale)}`
+  const localized = store.address.localizedPostal?.[locale]
   return {
     '@context': 'https://schema.org',
     '@type': store.category,
@@ -82,13 +83,14 @@ export function localBusinessJsonLd(store: Store, locale: Locale) {
     url,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: store.address.streetAddress,
-      addressLocality: store.address.locality,
-      addressRegion: 'Okinawa',
+      streetAddress: localized?.streetAddress ?? store.address.streetAddress,
+      addressLocality: localized?.locality ?? store.address.locality,
+      addressRegion: localized?.region ?? 'Okinawa',
       postalCode: store.address.postalCode,
       addressCountry: 'JP',
     },
-    hasMap: store.mapUrl,
+    hasMap: locale === 'en' ? store.mapUrlEn ?? store.mapUrl : store.mapUrl,
+    openingHoursSpecification: store.openingHoursSpecification?.map(hours => ({ '@type': 'OpeningHoursSpecification', ...hours })),
     geo: store.geo ? { '@type': 'GeoCoordinates', ...store.geo } : undefined,
     image: store.image ? `${SITE_URL}${store.image}` : undefined,
     telephone: store.phone,

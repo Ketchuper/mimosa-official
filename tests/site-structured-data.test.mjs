@@ -34,7 +34,7 @@ test('homepage schema lists the same public shops as Our shop', () => {
   assert.equal(items[1]['@id'], 'https://www.m-i-m-o-s-a.com/shops/mimosa-koza#business')
   assert.equal(items[2].url, 'https://www.m-i-m-o-s-a.com/shops/mimosa-gate2')
   assert.equal(items[2]['@id'], 'https://www.m-i-m-o-s-a.com/shops/mimosa-gate2#business')
-  assert.match(items[2].description, /カラオケバー.*金・土19:00から営業/)
+  assert.match(items[2].description, /カラオケバー.*金・土 19:00〜翌5:00/)
   assert.doesNotMatch(items[2].description, /プレオープン|開業準備中/)
   assert.equal(JSON.stringify(data).includes('heavens-wagyu'), false)
   assert.equal(JSON.stringify(data).includes('openingHours'), false)

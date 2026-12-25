@@ -48,7 +48,7 @@ test('MIMO$A KOZA shows the stated open days and hours, without a phone or a clo
   assert.doesNotMatch(`${koza?.hours?.ja} ${koza?.hours?.en}`, /定休|closed|Closed/)
   const gate2 = stores.find((store) => store.slug === 'mimosa-gate2')
   assert.equal(gate2?.status, 'open')
-  assert.deepEqual(gate2?.hours, { ja: '営業時間 金・土 19:00〜', en: 'Friday & Saturday from 19:00' })
+  assert.deepEqual(gate2?.hours, { ja: '通常営業 金・土 19:00〜翌5:00（日〜木定休）', en: 'Regular hours: Friday & Saturday 19:00–05:00 the next morning. Closed Sunday–Thursday.' })
   assert.equal(gate2?.phone, undefined)
 })
 
