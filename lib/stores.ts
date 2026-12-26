@@ -108,8 +108,8 @@ export const stores: Store[] = [
     category: 'BarOrPub',
     area: { ja: '沖縄県沖縄市', en: 'Okinawa City, Okinawa' },
     copy: {
-      ja: { category: 'カラオケバー', description: gate2Description('ja'), highlights: ['カラオケ無料', 'ダーツ無料', '飲み放題無制限'], detail: { summary: gate2Facts.summary.ja, pricing: gate2Facts.pricing.ja, entrance: gate2Facts.entrance.ja, latestInfo: gate2Facts.latestInfo.ja } },
-      en: { category: 'Karaoke bar', description: gate2Description('en'), highlights: ['Free karaoke', 'Free darts', 'All-you-can-drink · No time limit'], detail: { summary: gate2Facts.summary.en, pricing: gate2Facts.pricing.en, entrance: gate2Facts.entrance.en, latestInfo: gate2Facts.latestInfo.en } },
+      ja: { category: 'カラオケバー', description: gate2Description('ja'), highlights: ['カラオケ無料', '飲み放題無制限'], detail: { summary: gate2Facts.summary.ja, pricing: gate2Facts.pricing.ja, entrance: gate2Facts.entrance.ja, latestInfo: gate2Facts.latestInfo.ja } },
+      en: { category: 'Karaoke bar', description: gate2Description('en'), highlights: ['Free karaoke', 'All-you-can-drink · No time limit'], detail: { summary: gate2Facts.summary.en, pricing: gate2Facts.pricing.en, entrance: gate2Facts.entrance.en, latestInfo: gate2Facts.latestInfo.en } },
     },
     image: '/images/spots/gate2-karaoke.png',
     address: gate2Facts.address,

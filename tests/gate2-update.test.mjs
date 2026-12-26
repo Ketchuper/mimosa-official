@@ -32,8 +32,8 @@ test('FAQ and AI guide do not assert that GATE2 is unopened', () => {
 })
 test('GATE2 highlights match the owner-approved JP and EN tags', () => {
  const gate=getStore('mimosa-gate2')
- assert.deepEqual(gate.copy.ja.highlights,['カラオケ無料','ダーツ無料','飲み放題無制限'])
- assert.deepEqual(gate.copy.en.highlights,['Free karaoke','Free darts','All-you-can-drink · No time limit'])
+ assert.deepEqual(gate.copy.ja.highlights,['カラオケ無料','飲み放題無制限'])
+ assert.deepEqual(gate.copy.en.highlights,['Free karaoke','All-you-can-drink · No time limit'])
 })
 test('GATE2 official address, locale pricing and across-midnight hours match all published consumer and machine surfaces', () => {
  const gate=getStore('mimosa-gate2')
